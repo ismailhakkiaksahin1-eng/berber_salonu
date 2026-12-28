@@ -109,7 +109,12 @@
   </footer>
 <a href="https://wa.me/905551234567?text=Merhaba%2C%20randevu%20almak%20istiyorum."
    style="position:fixed; right:16px; bottom:16px; background:#25d366; color:#111; padding:14px 20px; border-radius:999px; font-weight:bold; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,.5);">
-  WhatsApp
-</a>
+  WhatsApp </a>
+  <script>
+  var saat = Number(new Intl.DateTimeFormat('en-GB', {hour:'2-digit', hourCycle:'h23', timeZone:'Europe/Istanbul'}).format(new Date()));
+  var etiket = document.createElement('p');
+  etiket.textContent = (saat >= 9 && saat < 21) ? '🟢 Şu an açığız' : '🔴 Şu an kapalıyız';
+  document.querySelector('.hero').insertBefore(etiket, document.querySelector('.hero .btn'));
+  </script>
 </body>
 </html>
