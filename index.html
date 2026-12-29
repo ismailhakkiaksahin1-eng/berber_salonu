@@ -116,5 +116,16 @@
   etiket.textContent = (saat >= 9 && saat < 21) ? '🟢 Şu an açığız' : '🔴 Şu an kapalıyız';
   document.querySelector('.hero').insertBefore(etiket, document.querySelector('.hero .btn'));
   </script>
+  <style>
+  .hero { position: relative; overflow: hidden; }
+  .hero video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; opacity: 0.35; }
+  .hero > :not(video) { position: relative; }
+</style>
+<script>
+  var v = document.createElement('video');
+  v.src = 'video.mp4';
+  v.muted = true; v.autoplay = true; v.loop = true; v.playsInline = true;
+  document.querySelector('.hero').prepend(v);
+</script>
 </body>
 </html>
